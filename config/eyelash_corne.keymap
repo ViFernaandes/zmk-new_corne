@@ -119,6 +119,33 @@
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
+        // ; : -> 1 toque = :  2 toques = ;   (ABNT2: tecla SLASH = ; e Shift = :)
+        td_pv: td_pv {
+            compatible = "zmk,behavior-tap-dance";
+            display-name = "Dois pontos ou Ponto e virgula";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(SLASH)>, <&kp SLASH>;
+        };
+
+        // ' " -> 1 toque = "  2 toques = '   (ABNT2: tecla GRAVE = ' e Shift = ")
+        td_aspas: td_aspas {
+            compatible = "zmk,behavior-tap-dance";
+            display-name = "Aspas ou Apostrofo";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp LS(GRAVE)>, <&kp GRAVE>;
+        };
+
+        // Com Shift a tecla ' " vira circunflexo morto (ABNT2: Shift + tecla do til = ^)
+        mm_aspas: mm_aspas {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "Aspas / Circunflexo";
+            #binding-cells = <0>;
+            bindings = <&td_aspas>, <&kp LS(SQT)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
         rsr_vol: rsr_vol {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -150,7 +177,7 @@
             display-name = "QWERTY";
             bindings = <
 &kp TAB         &kp Q  &kp W  &td_e     &kp R         &kp T                             &kp UP                &kp Y      &td_u  &kp I      &td_o    &kp P     &bspc_del
-&td_shift_caps  &td_a  &kp S  &kp D     &kp F         &kp G                   &kp LEFT  &kp ENTER  &kp RIGHT  &kp H      &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+&td_shift_caps  &td_a  &kp S  &kp D     &kp F         &kp G                   &kp LEFT  &kp ENTER  &kp RIGHT  &kp H      &kp J  &kp K      &kp L    &td_pv    &mm_aspas
 &kp LCTRL       &kp Z  &kp X  &td_c     &kp V         &kp B      &kp SPACE              &kp DOWN              &kp N      &kp M  &kp COMMA  &kp DOT  &td_barra &kp ESC
                               &kp LGUI  &kp LEFT_ALT  &lt 1 SPACE                                             &lt 3 ENTER  &mo 2  &kp RALT
             >;
@@ -161,10 +188,10 @@
         lower_layer {
             display-name = "NUMBER";
             bindings = <
-&trans  &kp N1           &kp N2          &kp N3        &kp N4        &kp N5                                         &trans                           &kp N6           &kp N7           &kp N8           &kp N9           &kp N0    &kp BSPC
-&trans  &none            &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3                   &trans          &trans          &trans           &kp LEFT         &kp DOWN         &kp UP           &kp RIGHT        &kp HOME  &kp PG_UP
-&trans  &rgb_ug RGB_OFF  &rgb_ug RGB_ON  &trans        &trans        &rgb_ug RGB_EFF  &kp C_MUTE                    &trans                           &rgb_ug RGB_EFR  &rgb_ug RGB_SPI  &rgb_ug RGB_BRI  &rgb_ug RGB_BRD  &kp END   &kp PG_DN
-                                         &trans        &trans        &trans                                                                          &kp INS          &kp DEL          &trans
+&trans  &kp N1           &kp N2           &kp N3           &kp N4           &kp N5                                      &trans                           &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSPC
+&trans  &rgb_ug RGB_ON   &rgb_ug RGB_EFF  &rgb_ug RGB_SPI  &rgb_ug RGB_BRI  &kp C_MUTE                  &trans          &trans          &trans           &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp HOME  &kp PG_UP
+&trans  &rgb_ug RGB_OFF  &rgb_ug RGB_EFR  &trans           &rgb_ug RGB_BRD  &none       &none                         &trans                           &none     &none     &none     &none     &kp END   &kp PG_DN
+                                          &trans           &trans           &trans                                                                       &kp INS   &kp DEL   &trans
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -174,8 +201,8 @@
             display-name = "SYMBOL";
             bindings = <
 &trans  &kp EXCL      &kp AT        &kp HASH   &kp DLLR   &kp PRCNT                            &trans                           &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR  &kp RPAR  &kp BSPC
-&trans  &bt BT_CLR    &none         &none      &none      &none                &trans          &trans          &trans           &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
-&trans  &out OUT_USB  &out OUT_BLE  &none      &none      &none      &trans                    &trans                           &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
+&trans  &none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3             &trans          &trans          &trans           &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT  &kp BSLH  &kp GRAVE
+&trans  &none         &none         &none      &none      &none      &trans                    &trans                           &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC  &kp PIPE  &kp TILDE
                                     &trans     &trans     &kp SPACE                                                             &kp RET    &trans     &trans
             >;
 
@@ -187,7 +214,7 @@
             bindings = <
 &studio_unlock  &kp F1      &kp F2     &kp F3       &kp F4     &kp F5                                  &trans                           &kp F6       &kp F7     &kp F8       &kp F9      &kp F10          &kp F11
 &trans          &trans      &none      &none        &none      &none                   &trans          &trans          &trans           &bootloader  &none      &none        &none       &kp PRINTSCREEN  &kp F12
-&trans          &sys_reset  &trans     &bootloader  &trans     &none     &kp C_MUTE                    &trans                           &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
+&trans          &sys_reset  &bootloader  &bt BT_CLR  &out OUT_USB  &out OUT_BLE  &kp C_MUTE                    &trans                           &trans       &trans     &bootloader  &sys_reset  &kp SCROLLLOCK   &kp PAUSE_BREAK
                                        &trans       &trans     &trans                                                                   &trans       &trans     &trans
             >;
 
